@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EMZIY PRO</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <h1>EMZIY PRO</h1>
+        <p class="tagline">Futuristic hub for chat, reels, movies, and music</p>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="Primary">
+      <button class="nav-link active" data-target="home" aria-current="page">🏠 Home</button>
+      <button class="nav-link" data-target="chat">💬 Chat</button>
+      <button class="nav-link" data-target="reels">📸 Short Video</button>
+      <button class="nav-link" data-target="movies">🎬 Movies Center</button>
+      <button class="nav-link" data-target="music">🎶 Music</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="view active" aria-labelledby="home-title">
+      <div class="hero card">
+        <h2 id="home-title">Welcome to EMZIY PRO</h2>
+        <p>
+          A sleek, digital space to connect, watch, and listen. Explore live chat, upload and watch short videos, find movies across platforms, and stream or download music from your library or curated samples.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn primary" data-target="chat">Open Chat</a>
+          <a href="#" class="btn outline" data-target="reels">Explore Reels</a>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <h3>💬 Real-time Chat</h3>
+          <p>Start a room, pick a nickname, and talk. Messages save in your browser for quick return.</p>
+        </article>
+        <article class="card">
+          <h3>📸 Short Video Reels</h3>
+          <p>Watch reels and upload your own clips with descriptions. Everything stays on your device.</p>
+        </article>
+        <article class="card">
+          <h3>🎬 Movies Center</h3>
+          <p>Search movies on major platforms, open them fast, and embed supported links to watch here.</p>
+        </article>
+        <article class="card">
+          <h3>🎶 Music Hub</h3>
+          <p>Search sample tracks, stream in the built-in player, or add your own audio for playback.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="chat" class="view" aria-labelledby="chat-title">
+      <div class="split">
+        <aside class="panel card settings">
+          <h2 id="chat-title">Chat</h2>
+          <label class="field">
+            <span>Nickname</span>
+            <input id="chat-nickname" type="text" placeholder="Your name" maxlength="24" />
+          </label>
+          <label class="field">
+            <span>Room</span>
+            <input id="chat-room" type="text" placeholder="e.g., lounge" maxlength="24" />
+          </label>
+          <div class="switch">
+            <input type="checkbox" id="chat-echo" />
+            <label for="chat-echo">Assistant echo replies</label>
+          </div>
+          <div class="hstack">
+            <button id="chat-join" class="btn primary">Join</button>
+            <button id="chat-clear" class="btn danger">Clear Room</button>
+          </div>
+          <p class="hint">Messages are stored locally in your browser per room.</p>
+        </aside>
+
+        <section class="panel card chat-pane">
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form" autocomplete="off">
+            <input id="chat-input" type="text" placeholder="Type a message… (Enter to send)" />
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- SHORT VIDEO / REELS -->
+    <section id="reels" class="view" aria-labelledby="reels-title">
+      <div class="split">
+        <aside class="panel card settings">
+          <h2 id="reels-title">Short Video Reels</h2>
+          <label class="field">
+            <span>Upload a short video</span>
+            <input id="reel-file" type="file" accept="video/mp4,video/webm,video/ogg" />
+          </label>
+          <label class="field">
+            <span>Description</span>
+            <textarea id="reel-desc" rows="3" placeholder="Add a short caption…"></textarea>
+          </label>
+          <button id="reel-add" class="btn primary">Add to Reels</button>
+          <p class="hint">Uploaded videos remain on your device and are not sent anywhere.</p>
+        </aside>
+
+        <section class="panel card">
+          <div class="toolbar">
+            <h3>Reels</h3>
+            <div class="hstack">
+              <button id="reels-grid" class="btn small" aria-pressed="true">Grid</button>
+              <button id="reels-list" class="btn small">List</button>
+            </div>
+          </div>
+
+          <div id="reels-container" class="reels grid">
+            <!-- Sample reel cards (remote CC/demo sources) -->
+            <article class="reel-card">
+              <video controls preload="none" src="https://filesamples.com/samples/video/mp4/sample_640x360.mp4"></video>
+              <div class="meta">
+                <h4>Sample Reel</h4>
+                <p>A quick sample video to test playback.</p>
+              </div>
+            </article>
+            <article class="reel-card">
+              <video controls preload="none" src="https://filesamples.com/samples/video/mp4/sample_960x540.mp4"></video>
+              <div class="meta">
+                <h4>City Night Loop</h4>
+                <p>Glowing neon vibes to match the theme.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- MOVIES CENTER -->
+    <section id="movies" class="view" aria-labelledby="movies-title">
+      <div class="card">
+        <h2 id="movies-title">Movies Center</h2>
+        <div class="movie-search">
+          <label class="field">
+            <span>Search query</span>
+            <input id="movie-query" type="text" placeholder="Movie title or keyword" />
+          </label>
+          <label class="field">
+            <span>Platform</span>
+            <select id="movie-platform">
+              <option value="youtube">YouTube</option>
+              <option value="facebook">Facebook</option>
+              <option value="vimeo">Vimeo</option>
+              <option value="dailymotion">Dailymotion</option>
+            </select>
+          </label>
+          <button id="movie-search" class="btn primary">Search</button>
+        </div>
+
+        <div id="movie-results" class="links-grid"></div>
+
+        <hr class="divider" />
+
+        <div class="embed-box">
+          <h3>Watch here (paste a share link)</h3>
+          <label class="field">
+            <span>Video URL</span>
+            <input id="movie-url" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+          </label>
+          <div class="hstack">
+            <button id="movie-embed" class="btn outline">Embed</button>
+            <a id="movie-download" class="btn" href="#" download disabled>Download</a>
+          </div>
+          <div id="movie-player" class="player"></div>
+          <p class="hint">
+            Download is enabled only for direct media links (e.g., .mp4/.webm) that permit it. Always respect content rights.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section id="music" class="view" aria-labelledby="music-title">
+      <div class="split">
+        <aside class="panel card settings">
+          <h2 id="music-title">Music</h2>
+          <label class="field">
+            <span>Search tracks</span>
+            <input id="music-search" type="text" placeholder="Title, artist, or genre" />
+          </label>
+          <label class="field">
+            <span>Add your audio</span>
+            <input id="music-file" type="file" accept="audio/mpeg,audio/mp3,audio/ogg,audio/webm,audio/wav" />
+          </label>
+          <button id="music-add" class="btn primary">Add to Library</button>
+          <p class="hint">Stream tracks here or download if available. Your uploads stay on your device.</p>
+        </aside>
+
+        <section class="panel card">
+          <div class="toolbar">
+            <h3>Library</h3>
+            <span id="music-count" class="pill">0</span>
+          </div>
+
+          <ul id="music-list" class="music-list"></ul>
+
+          <div class="audio-bar">
+            <audio id="audio" controls preload="none"></audio>
+            <div id="now-playing" class="now-playing">Nothing playing</div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> EMZIY PRO • Built with ♥ for the future</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
